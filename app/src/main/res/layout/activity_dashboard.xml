@@ -20,13 +20,13 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="22dp">
 
     <TextView
         android:id="@+id/txtWelcome"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="1dp"
         android:text="Welcome, Student!"
         android:textColor="#000000"
         android:textSize="24sp"
@@ -35,48 +35,89 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
+        android:layout_marginTop="10dp"
         android:text="Choose your food"
         android:textColor="#555555"
         android:textSize="12dp"
         android:fontFamily="sans-serif-black"/>
 
-    <RadioGroup
+    <LinearLayout
         android:id="@+id/rgFood"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp">
+        android:layout_marginTop="12dp"
+        android:orientation="vertical">
 
-        <RadioButton
+        <CheckBox
             android:id="@+id/rbBurger"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="Burger - P35"
+            android:text="🍔 Burger "
             android:textSize="16sp"/>
 
-        <RadioButton
+        <CheckBox
             android:id="@+id/rbFries"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="Fries - P20"
+            android:text="🍟 Fries "
             android:textSize="16sp"/>
 
-        <RadioButton
+        <CheckBox
             android:id="@+id/rbIcedTea"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="Iced Tea - P35"
+            android:text="🥤 Iced Tea "
             android:textSize="16sp"/>
-    </RadioGroup>
+
+        <CheckBox
+            android:id="@+id/rbChicken"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="🍗 Fried Chicken"
+            android:textSize="16sp"/>
+
+        <CheckBox
+            android:id="@+id/rbPizza"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="🍕 Pizza"
+            android:textSize="16sp"/>
+
+        <CheckBox
+            android:id="@+id/rbBurrito"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="🌯 Burrito"
+            android:textSize="16sp"/>
+
+        <CheckBox
+            android:id="@+id/rbRamen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="🍜 Ramen"
+            android:textSize="16sp"/>
+
+        <CheckBox
+            android:id="@+id/rbBubbleTea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="🧋 Bubble Tea"
+            android:textSize="16sp"/>
+    </LinearLayout>
 
     <Button
         android:id="@+id/btnViewOrder"
         android:layout_width="match_parent"
         android:layout_height="52dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="10dp"
         android:backgroundTint="#FFB6C1"
         android:text="VIEW ORDER"
         android:textColor="#FFFFFF"

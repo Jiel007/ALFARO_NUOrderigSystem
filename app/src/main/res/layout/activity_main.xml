@@ -32,7 +32,7 @@
         android:layout_marginTop="4dp"
         android:layout_marginBottom="40dp"
         android:text="Welcome! Please login to continue."
-        android:textColor="#757575"
+        android:textColor="#0A2259"
         android:textSize="13sp" />
 
     <EditText
