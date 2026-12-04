@@ -111,6 +111,14 @@
             android:layout_marginBottom="8dp"
             android:text="🧋 Bubble Tea"
             android:textSize="16sp"/>
+
+        <CheckBox
+            android:id="@+id/rbGinBilog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:text="🍸 Gin Bilog"
+            android:textSize="16sp"/>
     </LinearLayout>
 
     <Button

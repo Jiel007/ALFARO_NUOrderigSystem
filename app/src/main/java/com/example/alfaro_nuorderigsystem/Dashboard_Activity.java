@@ -11,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class Dashboard_Activity extends AppCompatActivity {
 
-    CheckBox rbBurger, rbFries, rbIcedTea, rbChicken, rbPizza, rbBurrito, rbRamen, rbBubbleTea;
+    CheckBox rbBurger, rbFries, rbIcedTea, rbChicken, rbPizza, rbBurrito, rbRamen, rbBubbleTea, rbGinBilog;
     Button btnViewOrder;
 
     @Override
@@ -37,6 +37,7 @@ public class Dashboard_Activity extends AppCompatActivity {
         rbBurrito = findViewById(R.id.rbBurrito);
         rbRamen = findViewById(R.id.rbRamen);
         rbBubbleTea = findViewById(R.id.rbBubbleTea);
+        rbGinBilog = findViewById(R.id.rbGinBilog);
 
         btnViewOrder = findViewById(R.id.btnViewOrder);
 
@@ -44,78 +45,65 @@ public class Dashboard_Activity extends AppCompatActivity {
         btnViewOrder.setOnClickListener(v -> {
 
             int total = 0;
-            String order = "";
+            StringBuilder order = new StringBuilder();
 
             if (rbBurger.isChecked()) {
-                total += 35;
-                order += "\uD83C\uDF54 Burger - ₱105.00\n";
+                total += 105;
+                order.append("\uD83C\uDF54 Burger \n");
             }
 
             if (rbFries.isChecked()) {
-                total += 20;
-                order += "\uD83C\uDF5F Fries - ₱50.00\n";
+                total += 50;
+                order.append("\uD83C\uDF5F Fries \n");
             }
 
             if (rbIcedTea.isChecked()) {
                 total += 35;
-                order += "\uD83E\uDD64 Iced Tea - ₱35.00\n";
+                order.append("\uD83E\uDD64 Iced Tea \n");
             }
 
             if (rbChicken.isChecked()) {
-                total += 35;
-                order += "\uD83C\uDF57 Fried Chicken- ₱50.00\n";
+                total += 50;
+                order.append("\uD83C\uDF57 Fried Chicken \n");
             }
 
             if (rbPizza.isChecked()) {
-                total += 35;
-                order += "\uD83C\uDF55 Pizza- ₱200.00\n";
+                total += 200;
+                order.append("\uD83C\uDF55 Pizza \n");
             }
 
             if (rbBurrito.isChecked()) {
-                total += 35;
-                order += "\uD83C\uDF2F Burrito - ₱105.00\n";
+                total += 105;
+                order.append("\uD83C\uDF2F Burrito \n");
             }
 
             if (rbRamen.isChecked()) {
-                total += 35;
-                order += "\uD83C\uDF5C Ramen - ₱215.00\n";
+                total += 215;
+                order.append("\uD83C\uDF5C Ramen \n");
             }
 
             if (rbBubbleTea.isChecked()) {
-                total += 35;
-                order += "\uD83E\uDDCB Bubble Tea - ₱95.00\n";
+                total += 95;
+                order.append("\uD83E\uDDCB Bubble Tea \n");
             }
 
-            if (total == 0) {
+            if (rbGinBilog.isChecked()) {
+                total += 105;
+                order.append("\uD83C\uDF78 Gin Bilog \n");
+            }
 
+            if (order.length() == 0) {
                 Toast.makeText(
                         Dashboard_Activity.this,
                         "Please select at least one product first!",
                         Toast.LENGTH_SHORT
                 ).show();
-
             } else {
-
-                Intent share = new Intent(Intent.ACTION_SEND);
-
-                share.setType("text/plain");
-
-                share.putExtra(Intent.EXTRA_TEXT,
-                        "   YOUR RECEIPT\n " +
-                                "NU ORDERING SYSTEM\n" +
-                                "------------------------------------\n" +
-                                "Customer: " + finalUsername + "\n\n" +
-                                order +
-                                "------------------------------------\n" +
-                                "TOTAL PRICE: ₱" + total + ".00\n" +
-                                "------------------------------------\n" +
-                                "Thank you for ordering!"
-                );
-
-                startActivity(
-                        Intent.createChooser(share, "Share Your Order")
-                );
-
+                Intent intent = new Intent(Dashboard_Activity.this, OrderSummaryActivity.class);
+                intent.putExtra("username", finalUsername);
+                intent.putExtra("order", order.toString());
+                intent.putExtra("total", total);
+                startActivity(intent);
             }
 
         });
